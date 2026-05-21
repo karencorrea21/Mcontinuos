@@ -1,0 +1,1452 @@
+---
+title: "MODELOS CONTINUOS"  # Título principal del documento
+subtitle: "EJERCICIOS 2"  # Subtítulo del documento
+date: today  # Fecha actual en formato español
+author:  # Información sobre los autores
+  - name: Karen Tatiana Correa<br>Nury Tatiana Diaz<br>Luis Fernando Devia  # Nombres de los autores, separados por <br> para salto de línea en HTML
+    affiliation: "Escuela Superior De Administracion Publica"  # Afiliación de los autores (nombre de la universidad)
+    affiliation-url: "https://www.esap.edu.co/"  # URL que lleva a la página web de la universidad
+lang: es  # Idioma del documento, en este caso en español
+title-block-banner: "#3975c4"
+format:
+  html:  # Formato de salida en HTML
+    page-layout: full  # Configura el diseño de la página para usar el ancho completo
+    fontsize: 16pt  # Tamaño de la fuente del documento (16 puntos)
+    toc: true  # Activa la tabla de contenido
+    toc-location: right  # Ubicación de la tabla de contenido (a la izquierda)
+    number-sections: true  # Activa la numeración de las secciones
+    code-fold: true  # Permite ocultar el código, mostrando solo un resumen con "Ver código"
+    code-summary: "Ver código"  # El texto mostrado para los resúmenes de código oculto
+    html-math-method: katex  # Usa Katex para representar las fórmulas matemáticas en HTML
+    smooth-scroll: true  # Activa el desplazamiento suave al navegar por la página
+    link-external-icon: true  # Muestra un ícono en los enlaces externos
+    link-external-newwindow: true  # Los enlaces externos se abren en una nueva ventana
+    citations-hover: true  # Activa el efecto hover (desplegar) en las citas
+    footnotes-hover: true  # Activa el efecto hover (desplegar) en las notas al pie
+    theme: "dark"  # Opción de tema alternativo con mayor contraste
+    highlight-style: "Monokai"  # Resaltado de código con contraste
+    code-overflow: "scroll"  # Controla desbordamiento de código en pantallas pequeñas
+    favicon: "favicon.ico"  # Favicon para el sitio web
+    background-color: "#EDA698"  # Fondo azul baby para todo el documento
+    text-align: justify  # Alineación justificada para el texto
+    color: "#333333"  # Color del texto (gris oscuro para mejorar la legibilidad)
+    link-color: "#3892f8"  # Color de los enlaces (azul)
+    heading-color: "#3892f8"  # Color de los encabezados (azul)
+editor: visual  # Usa el editor visual para la creación del documento en RStudio
+knitr:
+  opts_chunk:  # Opciones predeterminadas para los bloques de código (chunks) de R
+    message: false  # Mostrar mensajes generados por el código
+    warning: false  # Mostrar advertencias si es necesario
+    fig.align: "center"  # Alinea las figuras generadas al centro
+    fig.width: 6  # Ajusta el tamaño de las figuras a 6 unidades
+    fig.height: 6  # Ajusta la altura de las figuras a 6 unidades
+    out.width: "70%"  # Asegura que las figuras se adapten al 70% del ancho disponible
+---
+
+```{=html}
+<div style="position: absolute; top: 10px; right: 10px;">
+  <img src="Logo Esap.png" alt="Logo Esap" style="width: 230px; height: auto;">
+</div>
+```
+
+```{=html}
+<style type="text/css">
+  body {
+    font-size: 130%;
+    text-align: justify;
+  }
+</style>
+```
+
+```{r}
+# Verificar, instalar y activar el paquete "tidyverse"
+if (!require(tidyverse)) {
+  install.packages("tidyverse")
+}
+library(tidyverse)
+
+# Verificar, instalar y activar el paquete "kableExtra"
+if (!require(kableExtra)) {
+  install.packages("kableExtra")
+}
+library(kableExtra)
+
+# Verificar, instalar y activar el paquete "readxl"
+if (!require(readxl)) {
+  install.packages("readxl")
+}
+library(readxl)
+
+```
+
+# .Distribución Normal
+
+La **distribución normal** es una distribución de probabilidad continua que describe cómo se distribuyen los datos alrededor de un valor central.
+
+**Función de densidad**
+
+$$f(x) = \frac{1}{\sigma \sqrt{2\pi}} e^{-\frac{(x - \mu)^2}{2\sigma^2}}$$
+
+Donde:
+
+- **μ (mu)** = media
+- **σ (sigma)** = desviación estándar
+- **σ²** = varianza
+
+**características de la distribución normal**
+
+**1. Es continua**
+
+- Puede tomar cualquier valor real (no solo enteros).
+
+**2. Es simétrica**
+
+- La curva es igual a ambos lados de la media.
+
+**3. Media, mediana y moda**
+
+- Son iguales: $[\mu = \text{mediana} = \text{moda}]$
+
+**4. Forma de campana**
+
+- Los valores cercanos a la media son más frecuentes.
+
+**5. Asíntotas**
+
+- La curva nunca toca el eje X, solo se aproxima.
+
+**6. Depende de dos parámetros**
+
+- Media $(μ)$
+- Desviación estándar $(σ)$
+
+**Regla empírica (muy importante)**
+
+- 68% de los datos están entre: $[\mu \pm 1\sigma]$
+
+- 95% de los datos están entre: $[\mu \pm 2\sigma]$
+
+- 99.7% de los datos están entre: $[\mu \pm 3\sigma]$
+
+**Ejercicios**
+
+Ejercicio 1: Probabilidad menor que un valor En una alcaldía municipal, el tiempo de atención a los ciudadanos para trámites de licencias tiene una distribución normal con media de 25 minutos y desviación estándar de 4 minutos. Se desea calcular la probabilidad de que un ciudadano sea atendido en menos de 30 minutos.
+
+**parametros**
+
+```{r}
+media <- 25
+desviacion_estandar <- 4
+```
+
+Inciso A)
+
+calcular la probabilidad de que un ciudadano sea atendido en menos de 30 minutos.
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+media <- 25
+desviacion_estandar <- 4
+
+prob_menos_de_30 <- pnorm(30, mean = media, sd = desviacion_estandar)
+
+cat("a) La probabilidad de que un ciudadano sea atendido en menos de 30 minutos es:", 
+    round(prob_menos_de_30, 4), "\n")
+```
+
+## Grafica
+
+```{r}
+media <- 25
+desviacion_estandar <- 4
+
+rango <- c(media - 3 * desviacion_estandar, media + 3 * desviacion_estandar)
+
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion_estandar),
+                n = 500, color = "black") +
+  
+  geom_area(stat = "function", fun = dnorm,
+            args = list(mean = media, sd = desviacion_estandar),
+            fill = "orange", xlim = c(rango[1], 30), alpha = 0.5) +
+  
+  labs(
+    title = "Distribucion Normal",
+    subtitle = "Probabilidad de atención menor a 30 minutos",
+    x = "Tiempo de atención (minutos)",
+    y = "Densidad de Probabilidad"
+  ) +
+  
+  theme_bw() +
+  
+  geom_vline(xintercept = 30, linetype = "dashed", color = "red") +
+  geom_text(aes(x = 30, y = 0.09, label = "30 minutos"),
+            hjust = 1.1, vjust = -1)
+```
+:::
+
+Ejercicio 2: Probabilidad mayor que un valor El número de solicitudes diarias recibidas en una oficina de atención ciudadana sigue una distribución normal con media de 120 solicitudes y desviación estándar de 15 solicitudes. ¿Cuál es la probabilidad de que en un día se reciban más de 140 solicitudes?
+
+**Parametros**
+
+```{r}
+media <- 120
+desviacion_estandar <- 15
+```
+
+Inciso A)
+
+¿Cuál es la probabilidad de que en un día se reciban más de 140 solicitudes?
+
+::: panel-tabset
+## Respuesta
+
+```{r}
+prob_mas_de_140 <- 1 - pnorm(140, mean = media, sd = desviacion_estandar)
+
+cat("a)", round(prob_mas_de_140, 4), 
+    "- Probabilidad de que se reciban más de 140 solicitudes en un día\n")
+```
+
+## Grafica
+
+```{r}
+media <- 120
+desviacion_estandar <- 15
+
+rango <- c(media - 3 * desviacion_estandar, media + 3 * desviacion_estandar)
+
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion_estandar),
+                n = 500, color = "black") +
+  
+  geom_area(stat = "function", fun = dnorm,
+            args = list(mean = media, sd = desviacion_estandar),
+            fill = "orange", xlim = c(140, rango[2]), alpha = 0.5) +
+  
+  labs(
+    title = "Distribucion Normal",
+    subtitle = "Probabilidad de recibir más de 140 solicitudes",
+    x = "Número de solicitudes",
+    y = "Densidad de Probabilidad"
+  ) +
+  
+  theme_bw() +
+  
+  geom_vline(xintercept = 140, linetype = "dashed", color = "red") +
+  geom_text(aes(x = 140, y = 0.02, label = "140 solicitudes"),
+            hjust = -0.1, vjust = -1)
+```
+:::
+
+Ejercicio 3: Probabilidad entre dos valores y hallar (X) con un área dada El puntaje obtenido por funcionarios públicos en una evaluación de desempeño sigue una distribución normal con media de 75 puntos y desviación estándar de 8 puntos. La probabilidad de que un funcionario obtenga entre 70 y 85 puntos es:
+
+Parte B: Hallar (X) cuando se conoce el área Determinar el puntaje mínimo que debe obtener un funcionario para estar en el 90% superior de desempeño.
+
+**Parametros**
+
+```{r}
+media <- 75
+desviacion_estandar <- 8
+```
+
+::::: panel-tabset
+## Inciso A)
+
+La probabilidad de que un funcionario obtenga entre 70 y 85 puntos es:
+
+::: panel-tabset
+## Respuesta
+```{r}
+prob_entre <- pnorm(85, mean = media, sd = desviacion_estandar) - 
+              pnorm(70, mean = media, sd = desviacion_estandar)
+
+cat("a)", round(prob_entre, 4), 
+    "- Probabilidad de que un funcionario obtenga entre 70 y 85 puntos\n")
+```
+
+## Grafica
+```{r}
+media <- 75
+desviacion_estandar <- 8
+
+rango <- c(media - 3 * desviacion_estandar, media + 3 * desviacion_estandar)
+
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion_estandar),
+                n = 500, color = "black") +
+  
+  geom_area(stat = "function", fun = dnorm,
+            args = list(mean = media, sd = desviacion_estandar),
+            fill = "orange", xlim = c(70, 85), alpha = 0.5) +
+  
+  labs(
+    title = "Distribucion Normal",
+    subtitle = "Probabilidad entre 70 y 85 puntos",
+    x = "Puntaje",
+    y = "Densidad de Probabilidad"
+  ) +
+  
+  theme_bw() +
+  
+  geom_vline(xintercept = 70, linetype = "dashed", color = "red") +
+  geom_vline(xintercept = 85, linetype = "dashed", color = "red")
+```
+
+:::
+
+## Inciso B)
+
+Hallar (X) cuando se conoce el área Determinar el puntaje mínimo que debe obtener un funcionario para estar en el 90% superior de desempeño.
+
+::: panel-tabset
+## Respuesta
+```{r}
+x_min <- qnorm(0.10, mean = media, sd = desviacion_estandar)
+
+cat("b)", round(x_min, 2), 
+    "- Puntaje mínimo para estar en el 90% superior\n")
+```
+
+## Grafica
+```{r}
+media <- 75
+desviacion_estandar <- 8
+
+# 🔴 IMPORTANTE: volver a definir x_min
+x_min <- qnorm(0.10, mean = media, sd = desviacion_estandar)
+
+rango <- c(media - 3 * desviacion_estandar, media + 3 * desviacion_estandar)
+
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion_estandar),
+                n = 500, color = "black") +
+  
+  geom_area(stat = "function", fun = dnorm,
+            args = list(mean = media, sd = desviacion_estandar),
+            fill = "orange", xlim = c(x_min, rango[2]), alpha = 0.5) +
+  
+  labs(
+    title = "Distribucion Normal",
+    subtitle = "90% superior de desempeño",
+    x = "Puntaje",
+    y = "Densidad de Probabilidad"
+  ) +
+  
+  theme_bw() +
+  
+  geom_vline(xintercept = x_min, linetype = "dashed", color = "red") +
+  geom_text(aes(x = x_min, y = 0.02, label = round(x_min,2)),
+            hjust = -0.1, vjust = -1)
+```
+
+:::
+:::::
+
+
+# .Distribucion Ji Cuadrado
+
+
+La **distribución Ji-cuadrado** (o **Chi-cuadrado**) es una distribución de probabilidad continua muy usada en estadística, especialmente en:
+
+* pruebas de hipótesis,
+* análisis de varianza,
+* intervalos de confianza,
+* pruebas de independencia y bondad de ajuste.
+
+Se representa con la letra griega:
+
+$$[\chi^2]$$
+
+
+**Definición**
+
+Si tenemos $(k)$ variables aleatorias normales estándar independientes:
+
+$[Z_1, Z_2, Z_3, \dots, Z_k \sim N(0,1)]$
+
+entonces la suma de sus cuadrados:
+
+$\chi^2 = Z_1^2 + Z_2^2 + \cdots + Z_k^2$
+
+sigue una distribución Ji-cuadrado con $(k)$ grados de libertad.
+
+
+
+**Parámetro principal**
+
+La distribución depende de:
+
+* $(k)$ = grados de libertad
+
+
+**Propiedades**
+
+**1. Variable continua**
+
+Solo toma valores positivos:
+
+$[\chi^2 \ge 0]$
+
+
+
+**2. Forma asimétrica**
+
+* Con pocos grados de libertad → muy sesgada a la derecha.
+* Con muchos grados de libertad → se parece a una normal.
+
+
+
+**3. Media y varianza**
+
+$E(\chi^2)=k$
+
+$Var(\chi^2)=2k$
+
+
+**Función de densidad**
+
+$[f(x)=\frac{1}{2^{k/2}\Gamma(k/2)}x^{k/2-1}e^{-x/2}]$
+
+para $(x>0)$.
+**Familias de curvas Chi cuadrado** 
+
+```{r}
+k_vals <- c(4, 5, 10)
+x <- seq(0, 40, length.out = 1000)
+df <- data.frame()
+for (k in k_vals) {  df <- rbind(df, data.frame(  x = x,    dens = dchisq(x, df = k),    k = factor(k)  ))}
+ggplot(df, aes(x = x, y = dens, color = k)) +
+  geom_line(size = 1.2) +
+  labs(    title = "Familia de curvas χ²",    subtitle = "Densidades para distintos grados de libertad",    x = "x",
+    y = "Densidad",    color = "Grados de libertad (k)"  ) +
+  theme_minimal(base_size = 14)
+```
+
+
+**Ejercicio 1**
+
+Para una distribución chi-cuadrada encuentre:
+
+* **a.** $\chi_{0.02}^2$ cuando $v = 18$.
+* **b.** $\chi_{0.10}^2$ cuando $v = 9$.
+* **c.** $\chi_{0.05}^2$ cuando $v = 30$.
+
+**Solucion de los incisos**
+
+```{r}
+a <- qchisq(0.02, df = 18, lower.tail = FALSE)
+b <- qchisq(0.10, df = 9, lower.tail = FALSE)
+c <- qchisq(0.05, df = 30, lower.tail = FALSE)
+
+a; b; c
+```
+
+**Graficas**
+
+```{r}
+library(ggplot2)
+
+# Valores críticos
+a <- qchisq(0.02, df = 18, lower.tail = FALSE)
+b <- qchisq(0.10, df = 9, lower.tail = FALSE)
+c <- qchisq(0.05, df = 30, lower.tail = FALSE)
+
+# Función para graficar
+grafico_chi <- function(df, alpha, critico, titulo){
+
+  x <- seq(0, critico + df*2, 0.1)
+  dens <- dchisq(x, df)
+
+  data <- data.frame(x = x, y = dens)
+
+  ggplot(data, aes(x, y)) +
+
+    geom_line(color = "blue", size = 1.2) +
+
+    geom_area(
+      data = subset(data, x >= critico),
+      aes(x, y),
+      fill = "red",
+      alpha = 0.5
+    ) +
+
+    geom_vline(
+      xintercept = critico,
+      linetype = "dashed",
+      color = "red",
+      size = 1
+    ) +
+
+    labs(
+      title = titulo,
+      subtitle = paste(
+        "df =", df,
+        ", α =", alpha,
+        ", crítico =", round(critico, 2)
+      ),
+      x = "x",
+      y = "Densidad"
+    ) +
+
+    theme_minimal(base_size = 14)
+}
+
+# Gráficos
+g1 <- grafico_chi(
+  df = 18,
+  alpha = 0.02,
+  critico = a,
+  titulo = "Distribución Chi-cuadrado (a)"
+)
+
+g2 <- grafico_chi(
+  df = 9,
+  alpha = 0.10,
+  critico = b,
+  titulo = "Distribución Chi-cuadrado (b)"
+)
+
+g3 <- grafico_chi(
+  df = 30,
+  alpha = 0.05,
+  critico = c,
+  titulo = "Distribución Chi-cuadrado (c)"
+)
+
+# Mostrar gráficos
+g1
+g2
+g3
+```
+
+
+Ejercicio 2
+
+Para una distribución chi-cuadrada encuentre $\chi_{\alpha}^2$ tal que:
+
+* **a.** $P(X^2 > \chi_{\alpha}^2) = 0.97$ cuando $v = 6$.
+* **b.** $P(X^2 > \chi_{\alpha}^2) = 0.01$ cuando $v = 22$.
+* **c.** $P(42.980 < X^2 < \chi_{\alpha}^2) = 0.035$ cuando $v = 28$.
+
+
+**Solucion de los incisos**
+
+```{r}
+# Inciso a
+a <- qchisq(0.97, df = 6, lower.tail = FALSE)
+
+# Inciso b
+b <- qchisq(0.01, df = 22, lower.tail = FALSE)
+
+# Inciso c
+c <- qchisq(0.015, df = 28, lower.tail = FALSE)
+
+# Mostrar resultados
+a; b; c
+```
+
+
+**Graficas**
+
+```{r}
+library(ggplot2)
+
+# Valores críticos
+a <- qchisq(0.97, df = 6, lower.tail = FALSE)
+b <- qchisq(0.01, df = 22, lower.tail = FALSE)
+c <- qchisq(0.015, df = 28, lower.tail = FALSE)
+
+# Función para graficar
+grafico_chi <- function(df, alpha, critico, titulo){
+
+  x <- seq(0, critico + df*2, 0.1)
+  dens <- dchisq(x, df)
+
+  data <- data.frame(x = x, y = dens)
+
+  ggplot(data, aes(x, y)) +
+
+    geom_line(color = "blue", size = 1.2) +
+
+    geom_area(
+      data = subset(data, x >= critico),
+      aes(x, y),
+      fill = "red",
+      alpha = 0.5
+    ) +
+
+    geom_vline(
+      xintercept = critico,
+      linetype = "dashed",
+      color = "red",
+      size = 1
+    ) +
+
+    labs(
+      title = titulo,
+      subtitle = paste(
+        "df =", df,
+        ", α =", alpha,
+        ", crítico =", round(critico,2)
+      ),
+      x = "x",
+      y = "Densidad"
+    ) +
+
+    theme_minimal(base_size = 14)
+}
+
+# Gráficos
+g1 <- grafico_chi(
+  df = 6,
+  alpha = 0.97,
+  critico = a,
+  titulo = "Distribución Chi-cuadrado (a)"
+)
+
+g2 <- grafico_chi(
+  df = 22,
+  alpha = 0.01,
+  critico = b,
+  titulo = "Distribución Chi-cuadrado (b)"
+)
+
+g3 <- grafico_chi(
+  df = 28,
+  alpha = 0.015,
+  critico = c,
+  titulo = "Distribución Chi-cuadrado (c)"
+)
+
+# Mostrar gráficos
+g1
+g2
+g3
+```
+
+
+
+# .Distribución t de Student
+
+La **Distribución t de Student** es una distribución de probabilidad continua que se usa principalmente cuando trabajas con **muestras pequeñas** y **no conoces la desviación estándar de la población**.
+
+**¿Qué es?**
+
+Es una distribución similar a la normal, pero con **colas más gruesas**, lo que refleja mayor incertidumbre cuando hay pocos datos.
+
+Se utiliza mucho en:
+
+* Pruebas de hipótesis (t-test)
+* Intervalos de confianza
+* Inferencia estadística con muestras pequeñas
+
+**Fórmula de la variable t**
+
+Cuando tienes una muestra, el estadístico t se calcula así:
+
+$$[t = \frac{\bar{x} - \mu}{s / \sqrt{n}}]$$
+
+Donde:
+
+* $(\bar{x})$: media muestral
+* $(\mu)$: media poblacional
+* $(s)$: desviación estándar muestral
+* $(n)$: tamaño de la muestra
+
+**Características principales**
+
+**1. Depende de los grados de libertad**
+
+* Se representa con $(v = n - 1)$
+* Cada valor de $(v)$ genera una curva diferente
+
+**2. Es simétrica**
+
+* Igual que la distribución normal
+* Centrada en 0
+
+**3. Tiene colas más gruesas**
+
+* Mayor probabilidad en valores extremos
+* Refleja mayor variabilidad
+
+**4. Se aproxima a la normal**
+
+* Cuando los grados de libertad aumentan $((v \to \infty))$, se parece a la distribución normal
+
+**5. Media y varianza**
+
+* Media = 0 $(si (v > 1))$
+* Varianza = $(\frac{v}{v - 2}) (si (v > 2))$
+
+**6. Uso principal**
+
+Se usa cuando:
+
+* La muestra es pequeña $((n < 30))$
+* No conoces la desviación estándar poblacional
+
+**Familia de Curvas para T de Student**
+```{r}
+set.seed(123)
+dfs <- c(3, 5, 10)          # grados de libertad a mostrar
+x_range <- seq(-5, 5, by = 0.01)
+df_t <- expand_grid(x = x_range, df = dfs) |>
+  mutate(dens = dt(x, df))
+ggplot(df_t, aes(x = x, y = dens, color = factor(df), group = df)) +
+  geom_line(size = 1) +
+  labs(    title = "Familia de curvas t-Student",    subtitle = "Diferentes grados de libertad (df)",    x = "x",
+    y = "Densidad",    color = "df"  ) +
+  theme_minimal(base_size = 12)
+```
+
+
+
+
+
+**Ejercicio 3**
+
+Encuentre las siguientes probabilidades utilizando la distribución t de Student:
+
+a. Encuentre $P(T < 1.895)$ cuando $v = 10$.
+
+b. Encuentre $P(T > 1.742)$ cuando $v = 20$.
+
+c. Encuentre $P(-1.645 < T < 2.315)$ cuando $v = 15$.
+
+d. Encuentre $P(T > -1.985)$ cuando $v = 14$.
+
+**Solucion**
+
+**solucion Incisos**
+
+```{r}
+# Inciso a
+a <- pt(1.895, df = 10)
+
+# Inciso b
+b <- 1 - pt(1.742, df = 20)
+
+# Inciso c
+c <- pt(2.315, df = 15) - pt(-1.645, df = 15)
+
+# Inciso d
+d <- 1 - pt(-1.985, df = 14)
+
+# Mostrar resultados
+results <- data.frame(
+  Inciso = c("a", "b", "c", "d"),
+  Resultado = c(a, b, c, d)
+)
+
+print(results)
+```
+
+**Graficas**
+
+```{r}
+library(ggplot2)
+
+plot_t <- function(df, region = c("left", "right", "between"),
+                   value1, value2 = NULL, title = "") {
+
+  x <- seq(-4, 4, length.out = 1000)
+  dens <- dt(x, df)
+
+  data <- data.frame(x = x, y = dens)
+
+  if(region == "left"){
+    data$shade <- ifelse(data$x <= value1, data$y, NA)
+
+  } else if(region == "right"){
+    data$shade <- ifelse(data$x >= value1, data$y, NA)
+
+  } else if(region == "between"){
+    data$shade <- ifelse(data$x >= value1 &
+                         data$x <= value2,
+                         data$y, NA)
+  }
+
+  ggplot(data, aes(x, y)) +
+    geom_line(color = "blue", linewidth = 1) +
+    geom_area(aes(y = shade),
+              fill = "red",
+              alpha = 0.4) +
+    labs(
+      title = title,
+      subtitle = paste("Distribución t con v =", df),
+      x = "t",
+      y = "Densidad"
+    ) +
+    theme_minimal()
+}
+```
+
+```{r}
+plot_t(
+  df = 10,
+  region = "left",
+  value1 = 1.895,
+  title = "a) P(T < 1.895), v = 10"
+)
+```
+
+```{r}
+plot_t(
+  df = 20,
+  region = "right",
+  value1 = 1.742,
+  title = "b) P(T > 1.742), v = 20"
+)
+```
+
+```{r}
+plot_t(
+  df = 15,
+  region = "between",
+  value1 = -1.645,
+  value2 = 2.315,
+  title = "c) P(-1.645 < T < 2.315), v = 15"
+)
+```
+
+```{r}
+plot_t(
+  df = 14,
+  region = "right",
+  value1 = -1.985,
+  title = "d) P(T > -1.985), v = 14"
+)
+```
+
+**Ejercicio 4**
+
+Dada una muestra aleatoria de tamaño 30 de una distribución normal, encuentre $k$ tal que:
+
+a. $P(-1.725 < T < k) = 0.945$
+
+b. $P(k < T < 2.415) = 0.085$
+
+c. $P(-k < T < k) = 0.92$
+
+**Solucion**
+
+```{r}
+# Grados de libertad
+v <- 30 - 1
+
+# Probabilidad acumulada en -1.725
+p_left <- pt(-1.725, df = v)
+
+# Acumulada deseada
+target <- 0.945 + p_left
+
+# Valor de k
+k_a <- qt(target, df = v)
+
+k_a
+```
+
+```{r}
+# Grados de libertad
+v <- 30 - 1
+
+# Probabilidad acumulada en 2.415
+p_right <- pt(2.415, df = v)
+
+# Acumulada deseada
+target <- p_right - 0.085
+
+# Valor de k
+k_b <- qt(target, df = v)
+
+k_b
+```
+
+```{r}
+# Grados de libertad
+v <- 30 - 1
+
+# Probabilidad acumulada deseada
+target <- 0.96
+
+# Valor de k
+k_c <- qt(target, df = v)
+
+k_c
+```
+
+
+**Graficas**
+
+```{r}
+# Grados de libertad
+v <- 30 - 1
+
+# =========================
+# Inciso a
+# =========================
+k_a <- qt(0.945 + pt(-1.725, df = v), df = v)
+
+# =========================
+# Inciso b
+# =========================
+p_upper <- pt(2.415, df = v)
+
+k_b <- qt(p_upper - 0.085, df = v)
+
+# =========================
+# Inciso c
+# =========================
+k_c <- qt(0.96, df = v)
+
+# Mostrar resultados
+k_a
+k_b
+k_c
+```
+
+```{r}
+library(ggplot2)
+
+# Función para graficar
+plot_t <- function(df, region = c("left", "right", "between"),
+                   value1, value2 = NULL, title = "") {
+
+  x <- seq(-4, 4, length.out = 1000)
+  dens <- dt(x, df)
+
+  data <- data.frame(x = x, y = dens)
+
+  if(region == "left"){
+
+    data$shade <- ifelse(data$x <= value1, data$y, NA)
+
+  } else if(region == "right"){
+
+    data$shade <- ifelse(data$x >= value1, data$y, NA)
+
+  } else if(region == "between"){
+
+    data$shade <- ifelse(data$x >= value1 &
+                           data$x <= value2,
+                         data$y, NA)
+  }
+
+  ggplot(data, aes(x, y)) +
+    geom_line(color = "blue", linewidth = 1) +
+    geom_area(aes(y = shade),
+              fill = "red",
+              alpha = 0.4) +
+    labs(
+      title = title,
+      subtitle = paste("Distribución t con v =", df),
+      x = "t",
+      y = "Densidad"
+    ) +
+    theme_minimal()
+}
+```
+
+```{r}
+plot_t(
+  df = v,
+  region = "between",
+  value1 = -1.725,
+  value2 = k_a,
+  title = "a) P(-1.725 < T < k) = 0.945"
+)
+```
+
+```{r}
+plot_t(
+  df = v,
+  region = "between",
+  value1 = k_b,
+  value2 = 2.415,
+  title = "b) P(k < T < 2.415) = 0.085"
+)
+```
+
+```{r}
+plot_t(
+  df = v,
+  region = "between",
+  value1 = -k_c,
+  value2 = k_c,
+  title = "c) P(-k < T < k) = 0.92"
+)
+```
+
+
+
+# .Distribución F
+
+La distribución F, también conocida como distribución F de Fisher-Snedecor, es una distribución de probabilidad continua que surge del cociente entre dos variables aleatorias chi-cuadrado divididas por sus respectivos grados de libertad. Se utiliza principalmente en inferencia estadística, especialmente en pruebas de comparación de varianzas y en el análisis de varianza (ANOVA).
+
+**Definición formal**
+
+Si:
+
+* $(X \sim \chi^2(v_1))$, una variable chi-cuadrado con $(v_1)$ grados de libertad.
+* $(Y \sim \chi^2(v_2))$, otra variable chi-cuadrado con $(v_2)$ grados de libertad.
+* $(X) y (Y)$ son independientes.
+
+Entonces la variable:
+
+$$F=\frac{(X/v_1)}{(Y/v_2)}$$
+
+sigue una distribución F con $((v_1, v_2))$ grados de libertad.
+
+**Propiedades principales**
+
+**Soporte**
+
+La distribución F solo toma valores positivos:
+
+$[F > 0]$
+
+**Asimetría**
+
+La distribución F es asimétrica hacia la derecha, especialmente cuando los grados de libertad son pequeños.
+
+**Dependencia de dos grados de libertad**
+
+La forma de la distribución depende de:
+
+* $(v_1)$: grados de libertad del numerador.
+* $(v_2)$: grados de libertad del denominador.
+
+**Esperanza matemática**
+
+La media existe cuando:
+
+$[v_2 > 2]$
+
+y está dada por:
+
+$$E(F)=\frac{v_2}{v_2-2}$$
+
+**Varianza**
+
+La varianza existe cuando:
+
+$[v_2 > 4]$
+
+y se calcula mediante:
+
+$$Var(F)=\frac{2v_2^2(v_1+v_2-2)}{v_1(v_2-2)^2(v_2-4)}$$
+
+**Familia de Curvas F de Fisher**
+```{r}
+x <- seq(0, 5, length.out = 500)
+df_combinations <- list(
+  c(1, 5),
+  c(2, 10),
+  c(5, 10),
+  c(10, 20)
+)
+df <- data.frame()
+for (df_pair in df_combinations) {
+  v1 <- df_pair[1]
+  v2 <- df_pair[2]
+  dens <- df(x, df1 = v1, df2 = v2) # función de densidad de la distribución F
+  df <- rbind(df, data.frame(x = x, y = dens,
+                             label = paste0("v1=", v1, ", v2=", v2)))
+}
+ggplot(df, aes(x = x, y = y, color = label)) +
+  geom_line(size = 1) +
+  labs(title = "Familia de curvas de la distribución F",       x = "x",       y = "Densidad",
+       color = "Grados de libertad") +
+  theme_minimal(base_size = 14)
+```
+
+
+**Ejercicio 5**
+
+Para una distribución $F$ encuentre:
+
+a. $f_{0.05}$ con $v_1 = 9$ y $v_2 = 18$.
+
+b. $f_{0.01}$ con $v_1 = 12$ y $v_2 = 10$.
+
+c. $f_{0.10}$ con $v_1 = 20$ y $v_2 = 25$.
+
+d. $f_{0.95}$ con $v_1 = 16$ y $v_2 = 30$.
+
+e. $f_{0.99}$ con $v_1 = 35$ y $v_2 = 14$.
+
+
+**Solucion**
+
+```{r}
+# Solución de los incisos del Ejercicio 5
+
+f_a <- qf(0.05, df1 = 9, df2 = 18)
+
+f_b <- qf(0.01, df1 = 12, df2 = 10)
+
+f_c <- qf(0.10, df1 = 20, df2 = 25)
+
+f_d <- qf(0.95, df1 = 16, df2 = 30)
+
+f_e <- qf(0.99, df1 = 35, df2 = 14)
+
+resultados <- data.frame(
+  Inciso = c("a", "b", "c", "d", "e"),
+  Valor_F = c(f_a, f_b, f_c, f_d, f_e)
+)
+
+print(resultados)
+```
+
+
+**Graficas**
+
+```{r}
+# Graficas con los datos del ejercicio
+
+library(ggplot2)
+
+x <- seq(0, 5, length.out = 500)
+
+df_combinations <- list(
+  c(9, 18),
+  c(12, 10),
+  c(20, 25),
+  c(16, 30),
+  c(35, 14)
+)
+
+df_plot <- data.frame()
+
+for (df_pair in df_combinations) {
+
+  v1 <- df_pair[1]
+  v2 <- df_pair[2]
+
+  dens <- df(x, df1 = v1, df2 = v2)
+
+  df_plot <- rbind(
+    df_plot,
+    data.frame(
+      x = x,
+      y = dens,
+      label = paste0("v1=", v1, ", v2=", v2)
+    )
+  )
+}
+
+ggplot(df_plot, aes(x = x, y = y, color = label)) +
+  geom_line(size = 1) +
+  labs(
+    title = "Familia de curvas de la distribución F",
+    x = "x",
+    y = "Densidad",
+    color = "Grados de libertad"
+  ) +
+  theme_minimal(base_size = 14)
+```
+
+```{r}
+# Cargar librerías
+library(ggplot2)
+
+# Secuencia de valores
+x <- seq(0, 5, length.out = 500)
+
+# Combinaciones de grados de libertad
+df_combinations <- list(
+  c(9, 18),   # a
+  c(12, 10),  # b
+  c(20, 25),  # c
+  c(16, 30),  # d
+  c(35, 14)   # e
+)
+
+# Probabilidades
+p_values <- c(0.05, 0.01, 0.10, 0.95, 0.99)
+
+# Colores para cada gráfico
+colores <- c("blue", "darkgreen", "purple", "orange", "brown")
+
+# Incisos
+incisos <- c("a", "b", "c", "d", "e")
+
+# Loop para graficar
+for (i in 1:length(df_combinations)) {
+  
+  v1 <- df_combinations[[i]][1]
+  v2 <- df_combinations[[i]][2]
+  
+  # Densidad
+  y <- df(x, df1 = v1, df2 = v2)
+  
+  # Valor crítico
+  f_crit <- qf(p_values[i], df1 = v1, df2 = v2)
+  
+  df_plot <- data.frame(x = x, y = y)
+  
+  print(
+    ggplot(df_plot, aes(x = x, y = y)) +
+      geom_line(color = colores[i], size = 1.2) +
+      geom_vline(xintercept = f_crit, linetype = "dashed", color = "red", size = 1) +
+      
+      # Sombreado suave (opcional pero se ve muy bien)
+      geom_area(
+        data = subset(df_plot, x >= f_crit),
+        aes(x = x, y = y),
+        fill = colores[i],
+        alpha = 0.3
+      ) +
+      
+      labs(
+        title = paste0("Distribución F - Inciso ", incisos[i]),
+        subtitle = paste0("df1=", v1, ", df2=", v2, " | F crítico=", round(f_crit, 3)),
+        x = "x",
+        y = "Densidad"
+      ) +
+      
+      theme_minimal(base_size = 14) +
+      theme(
+        plot.title = element_text(face = "bold"),
+        plot.subtitle = element_text(color = "gray40")
+      )
+  )
+}
+```
+
+# .Teorema del Límite Central
+
+El Teorema del Límite Central (TLC) es uno de los conceptos más importantes en estadística. En términos simples, establece que la distribución de la media de una muestra se aproxima a una distribución normal a medida que el tamaño de la muestra aumenta, sin importar la forma de la distribución original de la población.
+
+**Concepto y analogía**
+
+Imagina que tienes una población con una distribución extraña, por ejemplo muy sesgada. Si tomas una muestra grande y calculas su media, esa media se comporta de manera predecible. Si repites esto muchas veces, las medias formarán una distribución aproximadamente normal.
+
+Una analogía es la de los dados: un solo dado es uniforme, pero al sumar muchos resultados, la distribución se aproxima a una campana, donde los valores centrales son más probables que los extremos.
+
+**Puntos clave del teorema**
+
+* **Forma de la distribución de muestreo:**
+  La distribución de las medias muestrales se vuelve aproximadamente normal sin importar la distribución original.
+
+* **Tamaño de la muestra:**
+  La aproximación es más precisa cuando $( n \geq 30 )$.
+
+* **Media de la distribución muestral:**
+
+
+$$[\mu_{\bar{x}} = \mu]$$
+
+$$[\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}]$$
+
+
+Esto significa que al aumentar el tamaño de la muestra, la variabilidad disminuye.
+
+
+
+**Importancia**
+
+El Teorema del Límite Central permite usar la distribución normal para hacer inferencias sobre la media poblacional, incluso si la población no es normal. Es la base de intervalos de confianza y pruebas de hipótesis.
+
+**Simulación en R**
+
+```{r}
+id="tlc1"
+library(ggplot2)
+set.seed(123)
+```
+
+
+**1. Simulación: Distribución Binomial**
+
+**Distribución binomial original**
+
+```{r}
+id="tlc2"
+k <- 10      # Número de ensayos
+p <- 0.35    # Probabilidad de éxito
+
+poblacion <- data.frame(
+  x = 0:k,
+  probabilidad = dbinom(0:k, size = k, prob = p)
+)
+
+ggplot(poblacion, aes(x = x, y = probabilidad)) +
+  geom_bar(stat = "identity", fill = "#91cc02", alpha = 0.8) +
+  labs(title = "Distribución Binomial Original",
+       x = "Número de Éxitos",
+       y = "Probabilidad") +
+  theme_minimal()
+```
+
+
+**Distribución de medias muestrales**
+
+```{r}
+id="tlc3"
+n <- 30
+R <- 10000
+
+medias_muestrales <- replicate(R, {
+  muestra <- rbinom(n, size = k, prob = p)
+  mean(muestra)
+})
+
+df_medias <- data.frame(media = medias_muestrales)
+
+ggplot(df_medias, aes(x = media)) +
+  geom_histogram(aes(y = after_stat(density)),
+                 bins = 30,
+                 fill = "#91cc02",
+                 color = "white",
+                 alpha = 0.8) +
+  stat_function(fun = dnorm,
+                args = list(mean = mean(df_medias$media),
+                            sd = sd(df_medias$media)),
+                color = "darkblue",
+                linetype = "dashed",
+                linewidth = 1.2) +
+  labs(title = "Distribución de las medias muestrales",
+       x = "Media de la muestra",
+       y = "Densidad") +
+  theme_minimal()
+```
+
+
+**2. Simulación: Distribución de Poisson**
+
+**Distribución de Poisson original**
+
+```{r}
+id="tlc4"
+lambda <- 3.5
+
+original_dist <- data.frame(
+  x = 0:15,
+  probability = dpois(0:15, lambda = lambda)
+)
+
+ggplot(original_dist, aes(x = x, y = probability)) +
+  geom_bar(stat = "identity", fill = "#fd1ebc", width = 0.5) +
+  labs(title = "Distribución de Poisson original",
+       x = "Número de eventos",
+       y = "Probabilidad") +
+  theme_minimal()
+```
+
+
+**Distribución de medias muestrales**
+
+```{r}
+id="tlc5"
+n <- 30
+R <- 10000
+
+sample_means <- replicate(R, {
+  sample_data <- rpois(n, lambda = lambda)
+  mean(sample_data)
+})
+
+df_sample_means <- data.frame(mean = sample_means)
+
+ggplot(df_sample_means, aes(x = mean)) +
+  geom_histogram(aes(y = after_stat(density)),
+                 bins = 30,
+                 fill = "#fd1ebc",
+                 color = "white",
+                 alpha = 0.8) +
+  stat_function(fun = dnorm,
+                args = list(mean = mean(df_sample_means$mean),
+                            sd = sd(df_sample_means$mean)),
+                color = "darkblue",
+                linetype = "dashed",
+                linewidth = 1.2) +
+  labs(title = "Distribución de las medias muestrales",
+       x = "Media de la muestra",
+       y = "Densidad") +
+  theme_minimal()
+```
+
+
+**3. Simulación: Distribución Hipergeométrica**
+
+**Distribución original**
+
+```{r}
+id="tlc6"
+N <- 1000
+K <- 350
+n <- 30
+
+original_dist <- data.frame(
+  exitos = 0:n,
+  probabilidad = dhyper(0:n, m = K, n = N - K, k = n)
+)
+
+ggplot(original_dist, aes(x = exitos, y = probabilidad)) +
+  geom_bar(stat = "identity", fill = "#8d8dad", width = 0.5) +
+  labs(title = "Distribución Hipergeométrica Original",
+       x = "Número de éxitos en la muestra",
+       y = "Probabilidad") +
+  theme_minimal()
+```
+
+
+**Distribución de medias muestrales**
+
+```{r}
+id="tlc7"
+set.seed(123)
+
+n <- 30
+R <- 10000
+
+medias_muestrales <- replicate(R, {
+  exitos_muestra <- rhyper(1, m = K, n = N - K, k = n)
+  exitos_muestra / n
+})
+
+df_medias <- data.frame(media = medias_muestrales)
+
+ggplot(df_medias, aes(x = media)) +
+  geom_histogram(aes(y = after_stat(density)),
+                 bins = 30,
+                 fill = "#8d8dad",
+                 color = "white",
+                 alpha = 0.8) +
+  stat_function(fun = dnorm,
+                args = list(mean = mean(df_medias$media),
+                            sd = sd(df_medias$media)),
+                color = "darkblue",
+                linetype = "dashed",
+                linewidth = 1.2) +
+  labs(title = "Distribución de las medias muestrales",
+       x = "Media de la muestra",
+       y = "Densidad") +
+  theme_minimal()
+```
+
+**Distribucion exponencial**
+
+```{r}
+library(ggplot2)
+
+lambda <- 0.5
+
+x <- seq(0, 10, by = 0.1)
+data <- data.frame(x = x, y = dexp(x, rate = lambda))
+
+ggplot(data, aes(x = x, y = y)) +
+  geom_line() +
+  labs(title = "Distribución Exponencial",
+       x = "x",
+       y = "Densidad") +
+  theme_minimal()
+```
+
+
