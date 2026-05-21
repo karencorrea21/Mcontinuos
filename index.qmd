@@ -444,6 +444,7 @@ c <- qchisq(0.05, df = 30, lower.tail = FALSE)
 a; b; c
 ```
 
+
 **Graficas**
 
 ```{r}
